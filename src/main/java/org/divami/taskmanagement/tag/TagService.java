@@ -1,6 +1,7 @@
 package org.divami.taskmanagement.tag;
 
 import org.springframework.stereotype.Service;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -17,5 +18,9 @@ public class TagService {
         tag.setId(UUID.randomUUID());
         tag.setName(name);
         return tagRepository.save(tag);
+    }
+
+    public List<Tag> findAll() {
+        return tagRepository.findAll();
     }
 }
